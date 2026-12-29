@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bol Ke Seekho</title>
+  <!-- Title font from Google Fonts. To change it, change it in style.css too. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&display=swap">
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+
+<body>
+  <header>
+    <h1>Bol Ke Seekho</h1>
+    <p class="subtitle">Learn by Speaking</p>
+    <p class="subtitle"><span lang="kn">ಮಾತಾಡಿ ಕಲಿಯಿರಿ</span> · <em>maataadi kaliyiri</em></p>
+  </header>
+
+  <section id="setup">
+    <img id="hero" src="hero.svg" width="540" height="220"
+      alt="An auto rickshaw and a cup of filter coffee, with Kannada speech bubbles">
+    <p class="tagline">Practise speaking Kannada in real situations.</p>
+    <label for="scenario">What do you want to practise?</label>
+    <textarea id="scenario" rows="3" placeholder="Bargaining with an auto driver to Indiranagar"></textarea>
+    <p class="hint">Or pick an example:</p>
+    <div id="examples">
+      <button type="button">Bargain with an auto driver</button>
+      <button type="button">Order filter coffee at a cafe</button>
+      <button type="button">Explain today's work to the house help</button>
+    </div>
+    <button id="start" type="button">Start practising</button>
+  </section>
+
+  <section id="chat" hidden>
+    <p id="goal"></p>
+
+    <!-- The character. app.js changes data-state and data-mood to animate it. -->
+    <div id="stage" data-state="idle" data-mood="neutral">
+      <svg viewBox="0 0 200 180" role="img" aria-label="The person you are talking to">
+        <circle class="ring" cx="100" cy="92" r="74" />
+        <g class="head">
+          <path class="hair" d="M40 92 C34 16 166 16 160 92 Z" />
+          <circle class="ear" cx="42" cy="100" r="11" />
+          <circle class="ear" cx="158" cy="100" r="11" />
+          <path class="face" d="M46 82 C46 40 154 40 154 82 L154 106 C154 140 128 162 100 162 C72 162 46 140 46 106 Z" />
+          <path class="hair" d="M45 86 C40 34 160 28 156 86 C144 64 112 62 84 48 C74 66 60 74 45 86 Z" />
+          <g class="eyes">
+            <circle cx="76" cy="98" r="6" />
+            <circle cx="124" cy="98" r="6" />
+          </g>
+          <circle class="cheek" cx="66" cy="118" r="8" />
+          <circle class="cheek" cx="134" cy="118" r="8" />
+          <path class="mouth neutral" d="M84 132 Q100 140 116 132" />
+          <path class="mouth happy" d="M78 128 Q100 154 122 128" />
+          <path class="mouth sad" d="M84 140 Q100 126 116 140" />
+          <ellipse class="mouth open" cx="100" cy="134" rx="13" ry="11" />
+        </g>
+        <g class="dots">
+          <circle cx="162" cy="34" r="5" />
+          <circle cx="176" cy="24" r="6" />
+          <circle cx="191" cy="12" r="7" />
+        </g>
+      </svg>
+      <p id="caption"></p>
+    </div>
+
+    <div class="tools">
+      <label><input type="checkbox" id="show-english" checked> Show English</label>
+      <button id="replay" type="button">Hear again</button>
+    </div>
+    <ol id="messages"></ol>
+
+    <button id="talk" type="button">Hold to talk</button>
+    <form id="help">
+      <input id="help-text" placeholder="How do I say... (in English)">
+      <button>Help</button>
+    </form>
+    <button id="end" type="button">End and see report</button>
+  </section>
+
+  <section id="report" hidden></section>
+  <p id="status" role="status"></p>
+  <script src="app.js?v=4"></script>
+</body>
+
+</html>

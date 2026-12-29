@@ -1,0 +1,12 @@
+.env
+.venv/
+__pycache__/
+.DS_Store
+*.mp3
+*.wav
+*.webm
+# personal notes and scratch scripts
+CLAUDE.md
+PLAN.md
+tts_test.py
+DEMO.md

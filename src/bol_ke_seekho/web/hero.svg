@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" font-family="system-ui, sans-serif">
+  <!-- Original drawing for the start screen: a street scene where people are talking -->
+  <rect width="540" height="220" rx="16" fill="#e3f3ed"/>
+  <circle cx="478" cy="42" r="22" fill="#f6c453"/>
+
+  <!-- buildings -->
+  <g fill="#c4e2d6">
+    <rect x="24" y="92" width="58" height="92" rx="4"/>
+    <rect x="90" y="120" width="44" height="64" rx="4"/>
+    <rect x="392" y="104" width="52" height="80" rx="4"/>
+    <rect x="452" y="128" width="62" height="56" rx="4"/>
+  </g>
+
+  <!-- road -->
+  <path d="M0 184 H540 V204 A16 16 0 0 1 524 220 H16 A16 16 0 0 1 0 204 Z" fill="#4a5a55"/>
+  <path d="M20 203 H520" stroke="#e3f3ed" stroke-width="3" stroke-dasharray="22 18"/>
+
+  <!-- auto rickshaw: canvas hood, open sides, narrow nose, small front wheel -->
+  <path d="M196 120 Q192 78 236 76 H296 Q326 78 334 108 L338 118 H196 Z" fill="#f6c453"/>
+  <path d="M204 118 V150 M262 118 V150" stroke="#0b6e4f" stroke-width="7"/>
+  <path d="M332 112 L352 148" stroke="#0b6e4f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M214 132 H248 Q254 132 254 140 V150 H214 Z" fill="#8a3f2b"/>
+  <circle cx="297" cy="128" r="9" fill="#c98e64"/>
+  <path d="M286 126 Q288 113 299 114 Q309 115 308 126 Q300 119 286 126 Z" fill="#2b211e"/>
+  <path d="M283 150 Q284 136 297 136 Q310 136 312 150 Z" fill="#8a6d3b"/>
+  <path d="M310 142 L336 134" stroke="#2b211e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M190 148 H336 L352 142 Q372 150 374 170 H356 Q346 154 332 170 V174 H250 Q246 150 222 150 Q198 150 192 174 H190 Z" fill="#0b6e4f"/>
+  <path d="M190 160 H244" stroke="#f6c453" stroke-width="4"/>
+  <circle cx="362" cy="156" r="5" fill="#fff6db"/>
+  <circle cx="220" cy="172" r="18" fill="#2b211e"/>
+  <circle cx="220" cy="172" r="6" fill="#c4e2d6"/>
+  <circle cx="354" cy="176" r="14" fill="#2b211e"/>
+  <circle cx="354" cy="176" r="5" fill="#c4e2d6"/>
+
+  <!-- coffee in a steel tumbler and bowl -->
+  <g transform="translate(446 150)">
+    <path d="M-20 20 H20 L15 34 H-15 Z" fill="#9aa8ad"/>
+    <path d="M-13 -8 H13 L10 22 H-10 Z" fill="#c5d0d4"/>
+    <ellipse cx="0" cy="-8" rx="13" ry="4" fill="#7b4a2a"/>
+    <path d="M-4 -17 q-6 -7 0 -14 M6 -17 q-6 -7 0 -14" fill="none" stroke="#7b8a85" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- speech bubbles -->
+  <path d="M38 22 H170 Q184 22 184 36 V62 Q184 76 170 76 H150 L166 94 L124 76 H38 Q24 76 24 62 V36 Q24 22 38 22 Z" fill="#fff"/>
+  <text x="104" y="49" text-anchor="middle" font-size="22" font-weight="600" fill="#0b6e4f">ನಮಸ್ಕಾರ!</text>
+  <text x="104" y="68" text-anchor="middle" font-size="12" fill="#666">namaskara</text>
+
+  <path d="M336 18 H438 Q452 18 452 32 V54 Q452 68 438 68 H372 L344 82 L356 68 H336 Q322 68 322 54 V32 Q322 18 336 18 Z" fill="#fff"/>
+  <text x="387" y="43" text-anchor="middle" font-size="20" font-weight="600" fill="#b5522f">ಎಷ್ಟು?</text>
+  <text x="387" y="60" text-anchor="middle" font-size="12" fill="#666">eshtu? · how much?</text>
+</svg>

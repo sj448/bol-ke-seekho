@@ -1,0 +1,18 @@
+[project]
+name = "bol-ke-seekho"
+version = "0.1.0"
+description = "Practise spoken Kannada by role-playing everyday situations"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.168.5",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.37",
+    "sarvamai>=0.1.52",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,167 @@
+body {
+    font-family: system-ui, sans-serif;
+    max-width: 34rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    line-height: 1.5;
+}
+
+textarea,
+input {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    padding: .5rem;
+}
+
+button {
+    font: inherit;
+    padding: .5rem 1rem;
+    margin: .25rem 0;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* Main screen: examples are small outlined pills, Start is one big solid button */
+#hero { display: block; width: 100%; height: auto; }
+.tagline { margin: .5rem 0 1rem; text-align: center; color: #555; }
+
+.hint {
+    margin: .75rem 0 .25rem;
+    font-size: .875rem;
+    color: #666;
+}
+
+#examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+#examples button {
+    margin: 0;
+    padding: .3rem .8rem;
+    font-size: .875rem;
+    color: #222;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 999px;
+}
+
+#examples button:hover {
+    border-color: #0b6e4f;
+}
+
+#examples button[aria-pressed="true"] {
+    color: #0b6e4f;
+    background: #e3f3ed;
+    border-color: #0b6e4f;
+}
+
+#start {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: .9rem;
+    font-weight: 600;
+    color: #fff;
+    background: #0b6e4f;
+    border: 0;
+    border-radius: .5rem;
+}
+
+#start:hover {
+    background: #095a41;
+}
+
+#talk {
+    width: 100%;
+    padding: 1.25rem;
+    touch-action: none;
+}
+
+#messages {
+    list-style: none;
+    padding: 0;
+}
+/* ---- Chat screen ---- */
+textarea, input:not([type="checkbox"]) { border: 1px solid #bbb; border-radius: .5rem; }
+input[type="checkbox"] { width: auto; }
+#goal { padding: .6rem .9rem; margin: 0 0 .5rem; background: #fff6db; border-radius: .5rem; font-weight: 600; }
+#chat button { border: 1px solid #bbb; border-radius: .5rem; background: #fff; color: #222; }
+
+/* The character */
+#stage { text-align: center; --mouth: .2; }
+#stage svg { width: 11rem; max-height: 22vh; overflow: visible; }
+#caption { margin: 0; font-size: .875rem; color: #666; }
+.face, .ear { fill: #c98e64; }
+.hair { fill: #2b211e; }
+.eyes { fill: #2b211e; transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+.cheek { fill: #e06d5a; opacity: .25; }
+.mouth { fill: none; stroke: #5a2a22; stroke-width: 4; stroke-linecap: round; display: none; }
+.mouth.open { fill: #5a2a22; stroke: none; transform-box: fill-box; transform-origin: center; transform: scaleY(var(--mouth)); }
+.ring { fill: #e3f3ed; }
+.dots { fill: #0b6e4f; display: none; }
+.head { transform-origin: 100px 160px; transition: transform .25s; animation: bob 4s ease-in-out infinite; }
+
+#stage[data-mood="neutral"] .mouth.neutral,
+#stage[data-mood="happy"] .mouth.happy,
+#stage[data-mood="sad"] .mouth.sad { display: inline; }
+#stage[data-mood="happy"] .cheek { opacity: .7; }
+#stage[data-state="talking"] .mouth { display: none; }
+#stage[data-state="talking"] .mouth.open { display: inline; }
+#stage[data-state="listening"] .head { animation: none; transform: rotate(-6deg); }
+#stage[data-state="listening"] .ring { fill: #fde3df; transform-origin: 100px 92px; animation: pulse 1s ease-in-out infinite; }
+#stage[data-state="thinking"] .eyes { animation: none; transform: translateY(-5px); }
+#stage[data-state="thinking"] .dots { display: inline; animation: fade 1s ease-in-out infinite alternate; }
+
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes bob { 50% { transform: translateY(3px); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes fade { from { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .head, .eyes, .ring, .dots { animation: none !important; } }
+
+/* Conversation bubbles */
+.tools { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; }
+#chat .tools button { padding: .25rem .75rem; }
+#messages { display: flex; flex-direction: column; gap: .5rem; max-height: 30vh; min-height: 6rem; overflow-y: auto; margin: .5rem 0; }
+#messages li { max-width: 85%; padding: .5rem .8rem; border-radius: .9rem; }
+#messages li strong { font-size: .75rem; color: #666; }
+#messages .them { align-self: flex-start; background: #f0f0ee; }
+#messages .you { align-self: flex-end; background: #dcf0e7; }
+#messages .hint { align-self: center; margin: 0; color: #222; font-size: 1rem; border: 1px dashed #c99a1d; background: #fffaea; }
+#messages .notice { align-self: center; }
+.kannada { font-size: 1.15rem; }
+.romanized { font-style: italic; }
+.english { color: #666; font-size: .9rem; }
+.hide-english .english { display: none; }
+
+#chat #talk { font-weight: 600; color: #fff; background: #0b6e4f; border: 0; border-radius: 999px; user-select: none; }
+#chat #stage[data-state="listening"] ~ #talk { background: #c0392b; }
+#help { display: flex; gap: .5rem; align-items: center; }
+#help input { flex: 1; }
+
+/* Keep the whole chat screen visible on a laptop */
+body { margin-top: .75rem; }
+h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+#messages { max-height: 26vh; }
+
+/* Title: centred, with its English and Kannada versions on the start screen */
+header { text-align: center; margin-bottom: .75rem; }
+header h1 { margin: 0; }
+.subtitle { margin: 0; color: #555; }
+body:has(#setup[hidden]) .subtitle { display: none; }
+header h1 { font-family: "Lobster", cursive; font-weight: 400; font-size: 2.75rem; line-height: 1.2; color: #b5522f; text-shadow: 2px 2px 0 #f6c453; }
+
+/* Celebration when the goal is met. pointer-events lets clicks pass through. */
+.confetti { position: fixed; top: 35vh; z-index: 10; margin-left: -1rem; font-size: 2rem; pointer-events: none; opacity: 0; animation: rise 2.4s ease-out forwards; }
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(2rem) scale(.8); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6rem) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
