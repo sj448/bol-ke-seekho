@@ -76,8 +76,8 @@ Run these from the project folder.
 ## Deploy on Vercel
 
 Import the repository at [vercel.com/new](https://vercel.com/new) and add the
-environment variable `SARVAM_API_KEY` before deploying. The entry point is set
-in `pyproject.toml`.
+environment variable `SARVAM_API_KEY` before deploying. Vercel starts from the
+top-level `app.py`.
 
 ## Limitations
 
