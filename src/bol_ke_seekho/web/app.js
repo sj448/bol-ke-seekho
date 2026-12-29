@@ -1,7 +1,8 @@
 // $("chat") is short for "find the element with id="chat" in index.html"
 const $ = (id) => document.getElementById(id);
 
-let sessionId = null;
+let session = null;    // {scenario, history}: the server keeps nothing, so we do
+let lastLine = "";     // Kannada text that "Hear again" speaks
 let recorder = null;   // the microphone recorder, while you are talking
 let holding = false;   // is the talk button held down right now?
 let busy = false;      // are we waiting for the server?
@@ -27,7 +28,12 @@ function unlockAudio() {
 // Send a request and return the JSON answer. Throws if something went wrong.
 async function api(path, options) {
   const response = await fetch(path, options);
-  if (!response.ok) throw new Error(`The server answered HTTP ${response.status}`);
+  if (!response.ok) {
+    // Our server explains most errors in "detail"
+    const body = await response.json().catch(() => ({}));
+    const detail = typeof body.detail === "string" ? body.detail : `The server answered HTTP ${response.status}`;
+    throw new Error(detail);
+  }
   return response.json();
 }
 
@@ -64,11 +70,11 @@ function setButtons(disabled) {
   for (const button of document.querySelectorAll("button")) button.disabled = disabled;
 }
 
-// Speak the session's latest line
+// Speak the latest line
 function playAudio() {
   stopAudio();
   // ?t= makes each address different, so the browser never replays an old clip
-  const audio = new Audio(`/api/sessions/${sessionId}/audio?t=${Date.now()}`);
+  const audio = new Audio(`/api/audio?text=${encodeURIComponent(lastLine)}&t=${Date.now()}`);
   currentAudio = audio;
 
   let analyser = null;
@@ -162,7 +168,8 @@ async function startSession() {
   unlockAudio(); // must happen during the click, before any waiting
   await run("Setting the scene...", async () => {
     const data = await postJson("/api/sessions", { text });
-    sessionId = data.session_id;
+    session = data;
+    lastLine = data.scenario.opening.kannada;
     $("setup").hidden = true;
     $("chat").hidden = false;
     $("goal").textContent = `Your goal: ${data.scenario.goal}`;
@@ -198,7 +205,7 @@ async function startRecording() {
     recorder = null;
     $("talk").textContent = "Hold to talk";
     setState("idle");
-    if (Date.now() - startedAt < 500) {
+    if (Date.now() - startedAt < 500 || !chunks.some((chunk) => chunk.size > 0)) {
       $("status").textContent = "Keep holding the button while you speak.";
       return;
     }
@@ -224,9 +231,12 @@ function stopRecording() {
 async function sendTurn(blob) {
   await run("Thinking...", async () => {
     const form = new FormData();
-    form.append("audio", blob, "turn.webm"); // "audio" matches take_turn in app.py
+    form.append("audio", blob, "turn"); // "audio" and "state" match take_turn in app.py
+    form.append("state", JSON.stringify(session));
     // No Content-Type header here: the browser sets it for FormData
-    const data = await api(`/api/sessions/${sessionId}/turns`, { method: "POST", body: form });
+    const data = await api("/api/turns", { method: "POST", body: form });
+    session.history = data.history;
+    lastLine = data.reply.kannada;
     addMessage("You", { kannada: data.heard }, "you");
     addMessage("Them", data.reply, "them");
     // The character's face shows how the scene is going
@@ -246,7 +256,8 @@ async function askHelp(event) {
   const text = $("help-text").value.trim();
   if (!text) return;
   await run("Finding the phrase...", async () => {
-    const line = await postJson(`/api/sessions/${sessionId}/help`, { text });
+    const line = await postJson("/api/help", { scenario: session.scenario, text });
+    lastLine = line.kannada;
     addMessage("Try saying", line, "hint");
     $("help-text").value = "";
     playAudio();
@@ -255,7 +266,7 @@ async function askHelp(event) {
 
 async function endSession() {
   await run("Writing your report...", async () => {
-    const report = await api(`/api/sessions/${sessionId}/report`, { method: "POST" });
+    const report = await postJson("/api/report", session);
     stopAudio();
     showReport(report);
   });

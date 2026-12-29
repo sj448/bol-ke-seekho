@@ -42,7 +42,7 @@ Python SDK.
 ```
 browser  ->  FastAPI (app.py)  ->  sarvam.py  ->  Sarvam APIs
                   |-- prompts.py   what the models are told
-                  |-- session.py   conversation history, in memory
+                  |-- session.py   the shape of a session, held by the browser
                   |-- schemas.py   data shapes
 ```
 
@@ -73,11 +73,18 @@ Run these from the project folder.
 
 4. Open http://localhost:8000 in Chrome and allow microphone access.
 
+## Deploy on Vercel
+
+Import the repository at [vercel.com/new](https://vercel.com/new) and add the
+environment variable `SARVAM_API_KEY` before deploying. The entry point is set
+in `pyproject.toml`.
+
 ## Limitations
 
 - Kannada only.
 - The Kannada has not yet been reviewed by a Kannada speaker.
 - No pronunciation scoring: the report is based on the text of what you said.
-- Sessions are kept in memory, so restarting the server clears them.
+- The browser holds the session, so reloading the page ends the scene.
+- No login or rate limit: anyone with the link uses the owner's API credit.
 - A recording stops by itself after 28 seconds.
 - A model reply that cannot be read shows an error. Try again.

@@ -6,12 +6,15 @@ from collections.abc import Iterator
 
 from sarvamai import SarvamAI
 
+# Chrome records webm, Safari records mp4. The file name has to match.
+EXTENSIONS = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg", "audio/mpeg": "mp3", "audio/wav": "wav"}
+
 
 def transcribe(client: SarvamAI, audio: bytes, content_type: str = "audio/webm") -> str:
     """Speech -> Kannada text."""
 
     response = client.speech_to_text.transcribe(
-        file = ("audio.webm", audio, content_type),
+        file = (f"audio.{EXTENSIONS.get(content_type, 'webm')}", audio, content_type),
         model = "saaras:v4",
         mode = "transcribe",
         language_code = "kn-IN"
